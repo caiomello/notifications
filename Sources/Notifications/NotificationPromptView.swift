@@ -28,24 +28,22 @@ public struct NotificationPromptView: View {
     }
 
     public var body: some View {
-        VStack(spacing: .zero) {
-            ScrollView {
-                VStack(spacing: 20) {
-                    Image(systemName: "app.badge")
-                        .font(.system(size: 80))
-                        .symbolRenderingMode(.multicolor)
-                        .foregroundStyle(.tint)
+        ScrollView {
+            VStack(spacing: 12) {
+                Image(systemName: "app.badge")
+                    .font(.system(size: 64))
+                    .symbolRenderingMode(.multicolor)
+                    .foregroundStyle(.tint)
 
-                    NotificationPromptText(title: title, message: message)
-                }
-                .frame(maxWidth: maximumContentWidth)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 20)
-                .contentMargins(for: .container, edges: .horizontal)
+                NotificationPromptText(title: title, message: message)
             }
-            .defaultScrollAnchor(.center, for: .alignment)
-            .scrollBounceBehavior(.basedOnSize)
-
+            .frame(maxWidth: maximumContentWidth)
+            .frame(maxWidth: .infinity)
+            .padding([.top, .horizontal], 20)
+        }
+        .defaultScrollAnchor(.center, for: .alignment)
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaBar(edge: .bottom) {
             VStack(spacing: 12) {
                 Button(action: accept) {
                     Text("Enable Notifications")
@@ -62,9 +60,9 @@ public struct NotificationPromptView: View {
             .buttonSizing(.flexible)
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .frame(maxWidth: maximumContentWidth)
-            .padding(.vertical, 20)
-            .contentMargins(for: .container, edges: .horizontal)
+            .padding(20)
         }
+        .presentationDetents([.medium])
         .interactiveDismissDisabled()
     }
 }
