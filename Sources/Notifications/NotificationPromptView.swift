@@ -27,12 +27,10 @@ public struct NotificationPromptView: View {
 
     public var body: some View {
         ViewThatFits(in: .vertical) {
-            ForEach([96, 88, 80, 72, 64, 56], id: \.self) { iconSize in
-                NotificationPromptContent(iconSize: iconSize, title: title, message: message)
-            }
+            NotificationPromptContent(title: title, message: message)
 
             ScrollView {
-                NotificationPromptContent(iconSize: 56, title: title, message: message)
+                NotificationPromptContent(title: title, message: message)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -61,18 +59,22 @@ public struct NotificationPromptView: View {
 }
 
 private struct NotificationPromptContent: View {
-    let iconSize: CGFloat
     let title: LocalizedStringResource?
     let message: LocalizedStringResource
 
     var body: some View {
         VStack(spacing: 12) {
             Image(systemName: "app.badge")
-                .font(.system(size: iconSize))
+                .font(.system(size: 96))
                 .symbolRenderingMode(.multicolor)
                 .foregroundStyle(.tint)
+                .frame(minHeight: 70, idealHeight: 70, maxHeight: .maximumIconHeight)
+                .visualEffect { content, geometry in
+                    content.scaleEffect(geometry.size.height / .maximumIconHeight)
+                }
 
             NotificationPromptText(title: title, message: message)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .maximumContentWidth)
         .frame(maxWidth: .infinity)
@@ -107,6 +109,7 @@ private struct NotificationPromptText: View {
 
 private extension CGFloat {
     static let maximumContentWidth: CGFloat = 360
+    static let maximumIconHeight: CGFloat = 120
 }
 
 #Preview("Title and message") {
