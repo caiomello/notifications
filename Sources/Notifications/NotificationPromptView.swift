@@ -8,6 +8,8 @@
 import SwiftUI
 
 public struct NotificationPromptView: View {
+    private let maximumContentWidth: CGFloat = 360
+
     public let title: LocalizedStringResource?
     public let message: LocalizedStringResource
     public let accept: () -> Void
@@ -36,6 +38,8 @@ public struct NotificationPromptView: View {
 
                     NotificationPromptText(title: title, message: message)
                 }
+                .frame(maxWidth: maximumContentWidth)
+                .frame(maxWidth: .infinity)
                 .padding(.vertical, 20)
                 .contentMargins(for: .container, edges: .horizontal)
             }
@@ -56,6 +60,8 @@ public struct NotificationPromptView: View {
             .font(.headline)
             .controlSize(.extraLarge)
             .buttonSizing(.flexible)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+            .frame(maxWidth: maximumContentWidth)
             .padding(.vertical, 20)
             .contentMargins(for: .container, edges: .horizontal)
         }
