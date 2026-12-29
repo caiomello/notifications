@@ -8,8 +8,6 @@
 import SwiftUI
 
 public struct NotificationPromptView: View {
-    private let maximumContentWidth: CGFloat = 360
-
     public let title: LocalizedStringResource?
     public let message: LocalizedStringResource
     public let accept: () -> Void
@@ -28,21 +26,14 @@ public struct NotificationPromptView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 12) {
-                Image(systemName: "app.badge")
-                    .font(.system(size: 56))
-                    .symbolRenderingMode(.multicolor)
-                    .foregroundStyle(.tint)
+        ViewThatFits(in: .vertical) {
+            NotificationPromptContent(title: title, message: message)
 
-                NotificationPromptText(title: title, message: message)
+            ScrollView {
+                NotificationPromptContent(title: title, message: message)
             }
-            .frame(maxWidth: maximumContentWidth)
-            .frame(maxWidth: .infinity)
-            .padding([.top, .horizontal], 20)
         }
-        .defaultScrollAnchor(.center, for: .alignment)
-        .scrollBounceBehavior(.basedOnSize)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: 12) {
                 Button(action: accept) {
@@ -59,11 +50,33 @@ public struct NotificationPromptView: View {
             .controlSize(.extraLarge)
             .buttonSizing(.flexible)
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-            .frame(maxWidth: maximumContentWidth)
+            .frame(maxWidth: .maximumContentWidth)
             .padding(20)
         }
         .presentationDetents([.medium])
         .interactiveDismissDisabled()
+    }
+}
+
+private struct NotificationPromptContent: View {
+    let title: LocalizedStringResource?
+    let message: LocalizedStringResource
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "app.badge")
+                .resizable()
+                .scaledToFit()
+                .symbolRenderingMode(.multicolor)
+                .foregroundStyle(.tint)
+                .frame(minHeight: 56, idealHeight: 56, maxHeight: 96)
+
+            NotificationPromptText(title: title, message: message)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .maximumContentWidth)
+        .frame(maxWidth: .infinity)
+        .padding([.top, .horizontal], 20)
     }
 }
 
@@ -90,6 +103,10 @@ private struct NotificationPromptText: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
     }
+}
+
+private extension CGFloat {
+    static let maximumContentWidth: CGFloat = 360
 }
 
 #Preview("Title and message") {
