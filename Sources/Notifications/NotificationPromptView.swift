@@ -31,7 +31,7 @@ public struct NotificationPromptView: View {
         ScrollView {
             VStack(spacing: 12) {
                 Image(systemName: "app.badge")
-                    .font(.system(size: 64))
+                    .font(.system(size: 56))
                     .symbolRenderingMode(.multicolor)
                     .foregroundStyle(.tint)
 
