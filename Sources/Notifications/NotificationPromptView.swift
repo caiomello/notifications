@@ -30,7 +30,7 @@ public struct NotificationPromptView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     Image(systemName: "app.badge")
-                        .font(.system(size: 128))
+                        .font(.system(size: 80))
                         .symbolRenderingMode(.multicolor)
                         .foregroundStyle(.tint)
 
@@ -39,20 +39,23 @@ public struct NotificationPromptView: View {
                 .padding(.vertical, 20)
                 .contentMargins(for: .container, edges: .horizontal)
             }
+            .defaultScrollAnchor(.center, for: .alignment)
             .scrollBounceBehavior(.basedOnSize)
 
-            VStack(spacing: 20) {
+            VStack(spacing: 12) {
                 Button(action: accept) {
                     Text("Enable Notifications")
-                        .font(.headline)
                         .foregroundStyle(.black)
-                        .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.glassProminent)
 
                 Button("Not Now", action: deny)
                     .buttonStyle(.glass)
+                    .tint(.primary)
             }
+            .font(.headline)
+            .controlSize(.extraLarge)
+            .buttonSizing(.flexible)
             .padding(.vertical, 20)
             .contentMargins(for: .container, edges: .horizontal)
         }
